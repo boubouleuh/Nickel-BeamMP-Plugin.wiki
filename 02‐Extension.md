@@ -73,9 +73,8 @@ server_scripts = {
 ```
 The important part is `server_scripts` — it defines the load order.
 For example, mouse.lua defines a `Mouse` global that can only be accessed by files loaded **after it**.
-
 > [!TIP]
-> Feel free to read the example extension to understand the system better
+> Feel free to read the example extension to understand the system better since the wiki show codes examples based on this system
 
 ## Save custom variables
 
@@ -115,3 +114,18 @@ This save the variable on runtime, temporary until a restart or hotreload occur
 SessionManager.set(beammpid, "bypassNametags", "off")
 local currentValue = SessionManager.getData(beammpid, "bypassNametags")
 ```
+
+## Adding configuration
+Yes it is that simple ! You just load it that way and then you can retrieve it anywhere.
+```lua
+local defaultConfig = {
+    auto_add_money = true,
+}
+
+ExampleConfig = ExtensionsManager.configManager.loadConfig(defaultConfig, "/config.toml")
+```
+To retrieve the value :
+```lua
+ExampleConfig.get("auto_add_money")
+```
+The configuration file will generate automatically into your extension folder
