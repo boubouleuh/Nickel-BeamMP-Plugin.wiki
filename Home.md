@@ -1,2 +1,0 @@
-# Nickel Plugin Wiki
-
