@@ -19,3 +19,32 @@ Open the Nickel plugin folder in **Visual Studio Code**, then create a new folde
 
 > [!NOTE]
 > Its important to open the entire folder of Nickel and not just your extension folder so the IDE can see the core variables of Nickel (Making it easier for you)
+
+## Extension structure
+
+This is an example of an extension structure
+```bash
+├───extensions
+│   └───example_extension
+│       │   config.toml
+│       │   ext_manifest.lua
+│       │
+│       ├───commands
+│       │       testcommand.lua
+│       │
+│       ├───events --THIS FOLDER IS MANDATORY
+│       │   └───console --event category (can be any names)
+│       │       └───onConsoleInput --event name
+│       │               hamster.lua
+│       │
+│       └───main
+│           │   config.lua
+│           │   money.lua
+│           │   test.lua
+│           │
+│           └───globals
+│                   mouse.lua
+│                   mouse_scream.lua
+```
+> [!IMPORTANT]
+> events folder is MANDATORY since its been looped through by nickel itself to create the events
