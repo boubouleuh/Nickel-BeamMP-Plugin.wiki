@@ -5,6 +5,7 @@ It provides a cleaner structure, shared utilities, and access to built-in system
 
 ---
 
+# For Developers
 ## Setting Up the Development Environment
 
 This section will guide you through setting up your development environment before creating your first Nickel extension.
@@ -72,3 +73,45 @@ server_scripts = {
 ```
 The important part is `server_scripts` — it defines the load order.
 For example, mouse.lua defines a `Mouse` global that can only be accessed by files loaded **after it**.
+
+> [!TIP]
+> Feel free to read the example extension to understand the system better
+
+## Save custom variables
+
+### Persistent Variables in the Database
+This add the field `money` with the default value `0` to the User table of the database. This way keep the value even if the server restart
+```lua
+local defaultMoney = 0
+DatabaseManager:addValue(User, "money", defaultMoney)   -- Add money field to User table
+
+-- Injecting money methods into User class
+---@class User
+function User:getMoney()
+    return tonumber(self.money) or 0
+end
+
+function User:setMoney(amount)
+    self.money = amount
+    return self:save()
+end
+
+function User:addMoney(amount)
+    local current = self:getMoney()
+    self:setMoney(current + amount)
+end
+
+function User:removeMoney(amount)
+    local current = self:getMoney()
+    self:setMoney(current - amount)
+end
+```
+You can now use these methods anywhere in your plugin to manage user money
+
+### Runtime Variables (Temporary)
+
+This save the variable on runtime, temporary until a restart or hotreload occur
+```lua
+SessionManager.set(beammpid, "bypassNametags", "off")
+local currentValue = SessionManager.getData(beammpid, "bypassNametags")
+```
