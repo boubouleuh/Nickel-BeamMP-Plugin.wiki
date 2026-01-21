@@ -79,6 +79,8 @@ For example, mouse.lua defines a `Mouse` global that can only be accessed by fil
 ## Save custom variables
 
 ### Persistent Variables in the Database
+> [!CAUTION]
+> This is subject to change !
 This add the field `money` with the default value `0` to the User table of the database. This way keep the value even if the server restart
 ```lua
 local defaultMoney = 0
