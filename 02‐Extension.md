@@ -169,7 +169,7 @@ return Event(function(cmd) -- event example, try typing hamster in the console :
     return "Hamster command received! 🐹"
 end):Require(InterfaceChecker.isInstalled) --this value is true if the interface is installed, so the hamster command will be REGISTERED only if this condition is met
 ```
-The :Every allow you to trigger the event every X milliseconds
+The :Every() allow you to trigger the event every X milliseconds
 ```lua
 return Event(function() -- event example, try typing hamster in the console :D
     return "Hello World"
