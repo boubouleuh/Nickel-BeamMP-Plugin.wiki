@@ -171,7 +171,7 @@ end):Require(InterfaceChecker.isInstalled) --this value is true if the interface
 ```
 The :Every() allow you to trigger the event every X milliseconds
 ```lua
-return Event(function() -- event example, try typing hamster in the console :D
+return Event(function()
     print("Hello World")
 end):Every(10000) --run the event every 10seconds (10000ms)
 ```
