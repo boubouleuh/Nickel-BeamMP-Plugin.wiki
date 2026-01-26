@@ -128,3 +128,50 @@ To retrieve the value :
 ExampleConfig.get("auto_add_money")
 ```
 The configuration file will generate automatically into your extension folder
+
+## Events
+To create an event you first need to have an event structure like this
+```bash
+└───example_extension
+    ├───events
+    │   └───console -- event category
+    │       └───onConsoleInput -- event name
+    │               hamster.lua -- event file
+```
+The event file needs to return an ``Event`` function that contains your logic, here's an example 
+```lua
+return Event(function(cmd) -- event example, try typing hamster in the console :D
+    if cmd == "hamster" then
+        return "Hamster command received! 🐹"
+    end
+end)
+```
+Now you need to register the event with the EventDispatcher that Nickel provides you ! Here's an example :
+```lua
+EventDispatcher.setPath(Utils.extension_path() .. "events/") -- Sets the event dispatcher path of the current extension
+EventDispatcher.load("console") --Load the event category "console"
+```
+> [!NOTE]
+> ``EventDispatcher.load()`` is loading every .lua files in the event category automatically 
+
+Now you can try your brand new event ! Just type ``hamster`` in the console
+### Bonus examples and timer events
+
+The :If() allow you to **TRIGGER** the event only if a condition is met, in this example it work the same as the previous event example
+```lua
+return Event(function(cmd) -- event example, try typing hamster in the console :D
+    return "Hamster command received! 🐹"
+end):If(function(cmd) return cmd == "hamster" end) --the hamster command will be TRIGGERED only if this condition is met
+```
+The :Require() allow you to **REGISTER** the event only if a condition is met
+```lua
+return Event(function(cmd) -- event example, try typing hamster in the console :D
+    return "Hamster command received! 🐹"
+end):Require(InterfaceChecker.isInstalled) --this value is true if the interface is installed, so the hamster command will be REGISTERED only if this condition is met
+```
+The :Every allow you to trigger the event every X milliseconds
+```lua
+return Event(function() -- event example, try typing hamster in the console :D
+    return "Hello World"
+end):Every(10000) --run the event every 10seconds (10000ms)
+```
