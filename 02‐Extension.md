@@ -47,8 +47,6 @@ This is an example of an extension structure
 │                   mouse.lua
 │                   mouse_scream.lua
 ```
-> [!IMPORTANT]
-> events folder is MANDATORY since its been looped through by nickel itself to create the events
 
 ## How are the files loaded ?
 Nickel use a custom loader that make everything magically easier ! But how it work?
@@ -79,12 +77,11 @@ For example, mouse.lua defines a `Mouse` global that can only be accessed by fil
 ## Save custom variables
 
 ### Persistent Variables in the Database
-> [!CAUTION]
-> This is subject to change !
+
 This add the field `money` with the default value `0` to the User table of the database. This way keep the value even if the server restart
 ```lua
 local defaultMoney = 0
-DatabaseManager:addValue(User, "money", defaultMoney)   -- Add money field to User table
+DatabaseManager:addColumn(User, "money", defaultMoney)   -- Add money field to User table
 
 -- Injecting money methods into User class
 ---@class User
