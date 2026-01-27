@@ -175,3 +175,12 @@ return Event(function()
     print("Hello World")
 end):Every(10000) --run the event every 10seconds (10000ms)
 ```
+## Globals API
+Theses globals provides you the required functions to interact with your server.
+
+- ``ExtensionManager`` Provides extension related functions
+- ``InterfaceUtils`` Provides interface related functions
+- ``MessagesManager`` Provides messages related functions
+- ``PermissionsManager`` Provides permissions related functions
+- ``SessionManager`` Allow you to save/retrieve data on a player
+
