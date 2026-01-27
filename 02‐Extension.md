@@ -183,4 +183,6 @@ Theses globals provides you the required functions to interact with your server.
 - ``MessagesManager`` Provides messages related functions
 - ``PermissionsManager`` Provides permissions related functions
 - ``SessionManager`` Allow you to save/retrieve data on a player
+- ``Utils`` Provides utilities functions
+- ``Nickel`` Provides some usefull functions too
 
